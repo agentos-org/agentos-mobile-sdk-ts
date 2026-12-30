@@ -1,0 +1,62 @@
+{
+  "name": "agentos-mobile-sdk-ts",
+  "version": "0.2.0",
+  "description": "TypeScript SDK for AgentOS Mobile mini program pages and QuickJS tools",
+  "author": "Litevar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agentos-org/agentos-mobile-sdk-ts.git"
+  },
+  "homepage": "https://github.com/agentos-org/agentos-mobile-sdk-ts#readme",
+  "bugs": {
+    "url": "https://github.com/agentos-org/agentos-mobile-sdk-ts/issues"
+  },
+  "keywords": ["agentos", "mobile", "webview", "quickjs", "opentool", "modelkit"],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/index.umd.js",
+  "jsdelivr": "./dist/index.umd.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "default": "./dist/index.js"
+    },
+    "./quickjs": {
+      "types": "./dist/quickjs.d.ts",
+      "import": "./dist/quickjs.js",
+      "require": "./dist/quickjs.cjs",
+      "default": "./dist/quickjs.js"
+    }
+  },
+  "files": [
+    "dist/*.js",
+    "dist/*.cjs",
+    "dist/*.d.ts",
+    "src/**/*.ts",
+    "example/**/*.ts",
+    "README-zh_CN.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && rollup -c",
+    "typecheck": "tsc --noEmit -p tsconfig.typecheck.json",
+    "lint": "eslint src test/typecheck example",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "verify": "npm run typecheck && npm run lint && npm test",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run verify"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.15.0",
+    "rollup": "4.59.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.73.0"
+  }
+}

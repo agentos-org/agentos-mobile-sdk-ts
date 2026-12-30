@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": ".",
+    "paths": {
+      "agentos-mobile-sdk-ts": ["./src/index.ts"],
+      "agentos-mobile-sdk-ts/quickjs": ["./src/quickjs.ts"]
+    }
+  },
+  "include": ["src/**/*.ts", "example/**/*.ts", "test/typecheck/**/*.ts"]
+}

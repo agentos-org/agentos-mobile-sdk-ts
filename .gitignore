@@ -1,0 +1,26 @@
+# Dependencies and npm cache
+node_modules/
+.npm/
+
+# TypeScript, Rollup and npm pack
+.build/
+dist/
+*.tsbuildinfo
+*.tgz
+
+# Lint, tests and logs
+.eslintcache
+coverage/
+.nyc_output/
+*.log
+
+# Local credentials and environment
+.npmrc
+.env
+.env.*
+!.env.example
+
+# Editors and macOS
+.DS_Store
+.idea/
+.vscode/
